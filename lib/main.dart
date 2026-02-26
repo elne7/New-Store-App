@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:store_app/features/login/views/login_view.dart';
+import 'package:store_app/core/routing/app_router.dart';
+import 'package:store_app/core/routing/routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: LoginView(),
+      initialRoute: Routes.loginView,
+      onGenerateRoute: AppRouter().generateRoute,
     );
   }
 }
