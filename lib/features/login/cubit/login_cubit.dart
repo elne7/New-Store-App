@@ -25,7 +25,6 @@ class LoginCubit extends Cubit<LoginState> {
       }
     } catch (e) {
       emit(LoginFailure(e.toString()));
-      print('Login error: $e');
     }
   }
 }

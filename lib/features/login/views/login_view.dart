@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:store_app/features/home/presentation/views/home_view.dart';
 import 'package:store_app/features/login/cubit/login_cubit.dart';
 import 'package:store_app/features/login/cubit/login_state.dart';
 import 'package:store_app/features/login/widgets/custom_button.dart';
@@ -100,6 +101,12 @@ class _LoginViewState extends State<LoginView> {
                             context.read<LoginCubit>().login(
                               usernameController.text,
                               passwordController.text,
+                            );
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => HomeView(),
+                              ),
                             );
                           }
                         },
